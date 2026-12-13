@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HN pickleball court</title>
-<meta name="claude:search" content="A phone-first personal pickleball page with a gold HN monogram, a doubles and singles score keeper that calls the score, a rules cheat sheet, practice drills with a timer, a short quiz and a holiday video. Styled like a green court with white lines and gold accents. A pickleball companion, scoreboard and gift page.">
+<meta name="claude:search" content="A phone-first personal pickleball playbook with a gold HN monogram: a tip of the day, a library of tips and tricks to sharpen dinks, drops, volleys and doubles strategy, practice drills with a timer, and a what's-the-play quiz of game situations. Styled like a green court with white lines and gold accents. A pickleball coaching companion and gift page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
 --bg:light-dark(#ffffff,#061f15);
 --ink:light-dark(#0b2a1d,#eef5ef);
 --soft:light-dark(#4b6458,#a9c2b4);
---court:#0f5c3b;--court2:#0a4a2f;--kitchen:#167a4e;
+--court:#0f5c3b;--court2:#0a4a2f;
 --gold:#d6a62a;--gold2:#f2c94c;
 --card:light-dark(#f2f7f3,#0c2e20);
 --line:light-dark(#d6e4da,#1d4a35);
@@ -26,66 +26,49 @@ h2{font-size:clamp(34px,8vw,48px);font-weight:800}
 h3{font-size:24px;font-weight:700}
 p{margin:0}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .band{padding-block:clamp(32px,6vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:860px;margin:0 auto}
 .lead{color:var(--soft);margin-top:8px;max-width:60ch}
-.g{color:var(--gold)}
+.btn{min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;padding:10px 16px}
 
 /* hero */
 #home{background:var(--court);color:#fff;padding-top:max(28px,env(safe-area-inset-top,0px));overflow:hidden}
 #home .wrap{display:grid;gap:18px}
 .top{display:flex;align-items:center;gap:12px}
-.mono{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--gold2);display:grid;place-items:center;font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--gold2);letter-spacing:.02em;flex:none;background:var(--court2)}
+.mono{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--gold2);display:grid;place-items:center;font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--gold2);flex:none;background:var(--court2)}
 .top p{font-weight:600;opacity:.85}
 .hi{font-size:clamp(44px,12vw,72px);font-weight:800}
 .hi span{font-family:Pacifico,cursive;font-weight:400;color:var(--gold2);font-size:.9em}
-#home .msg{font-size:18px;max-width:34ch;opacity:.95}
-.courtpic{width:100%;height:auto;display:block;margin-top:4px}
-.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.quick a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.18)}
-.quick a b{color:var(--gold2);font-weight:700}
-.quick a:first-child{grid-column:1/-1;background:var(--gold2);color:#1b2a12;border-color:transparent;font-size:18px}
-.quick a:first-child b{color:#1b2a12}
+#home .msg{font-size:18px;max-width:36ch;opacity:.95}
+.courtpic{width:100%;height:auto;display:block}
 
-/* score */
-#score{background:var(--bg)}
-.board{margin-top:18px;border-radius:22px;background:var(--court);color:#fff;padding:16px;box-shadow:0 10px 30px rgba(10,60,35,.25)}
-.call{text-align:center;font:800 clamp(56px,18vw,96px)/1 "Barlow Condensed",sans-serif;color:var(--gold2);letter-spacing:.04em}
-.callnote{text-align:center;font-size:14px;opacity:.85;margin-top:4px;min-height:1.4em}
-.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
-.team{border-radius:16px;padding:12px;background:rgba(255,255,255,.08);border:2px solid transparent;text-align:center}
-.team.on{border-color:var(--gold2);background:rgba(242,201,76,.14)}
-.team input{width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.35);color:#fff;font:600 16px Inter,sans-serif;text-align:center;padding:4px}
-.team .pts{font:800 64px/1.1 "Barlow Condensed",sans-serif}
-.team .srv{font-size:13px;min-height:1.3em;color:var(--gold2);font-weight:600}
-.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
-.btn{min-height:56px;border-radius:14px;border:0;font-weight:700;font-size:16px;padding:10px}
-.win{background:var(--gold2);color:#1b2a12}
-.lose{background:#fff;color:var(--court2)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
-.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:14px;font-weight:600}
-.chip[aria-pressed=true]{background:#fff;color:var(--court2)}
-.over{display:none;margin-top:14px;padding:16px;border-radius:16px;background:var(--gold2);color:#1b2a12;text-align:center}
-.over.show{display:block}
-.over h3{font-size:30px}
-.over .btn{margin-top:10px;background:var(--court2);color:#fff;width:100%}
-.hist{margin-top:22px}
-.hist h3{margin-bottom:8px}
-.hist ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:15px}
-.hist li b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
-.rec{display:flex;gap:18px;align-items:baseline;margin-bottom:10px;color:var(--soft)}
-.rec b{font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
-.empty{color:var(--soft);font-size:15px}
+/* tip of the day */
+.tod{background:var(--gold2);color:#1b2a12;border-radius:20px;padding:18px;display:grid;gap:8px}
+.tod .k{font-weight:700;font-size:14px;opacity:.75}
+.tod h3{font-size:30px}
+.tod .try{font-size:15px;background:rgba(255,255,255,.45);border-radius:12px;padding:10px 12px}
+.tod .try b{font-weight:700}
+.tod .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tod .btn{background:var(--court2);color:#fff}
+.tod .btn.alt{background:transparent;color:#1b2a12;border:1.5px solid rgba(27,42,18,.4)}
 
-/* rules */
-#rules{background:var(--card)}
-.rules{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.rule{background:var(--bg);border-radius:16px;padding:16px;border:1px solid var(--line)}
-.rule svg{width:100%;height:auto;display:block;margin-bottom:10px;border-radius:10px}
-.rule p{color:var(--soft);margin-top:6px;font-size:15px}
-.rule h3 .g{font-size:.8em}
+/* tips */
+#tips{background:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:18px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--court);border-color:var(--court);color:#fff}
+.tips{display:grid;gap:12px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tip{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start;border:1px solid var(--line)}
+.tip .hd{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.tip .cat{font-size:13px;font-weight:700;color:var(--gold)}
+.tip p{color:var(--soft);font-size:15px}
+.tip .try{font-size:15px;color:var(--ink);border-left:3px solid var(--gold2);padding-left:10px}
+.star{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:transparent;color:var(--soft);display:grid;place-items:center;border-radius:12px}
+.star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.star[aria-pressed=true]{color:var(--gold)}
+.star[aria-pressed=true] svg{fill:currentColor}
+.empty{color:var(--soft);padding:16px 0}
 
 /* drills */
 #drills{background:var(--court);color:#fff}
@@ -94,7 +77,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .clock{font:800 clamp(64px,20vw,110px)/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
 .tname{font-weight:600;opacity:.9}
 .tbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tbtns .btn{background:rgba(255,255,255,.12);color:#fff}
+.tbtns .btn{background:rgba(255,255,255,.12);color:#fff;padding:10px 6px}
 .tbtns .btn.go{background:var(--gold2);color:#1b2a12}
 .drills{display:grid;gap:10px;margin-top:16px}
 .drill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;width:100%}
@@ -118,23 +101,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .qnext{background:var(--court);color:#fff}
 .qnext:disabled{opacity:.4}
 
-/* video */
-#video{background:var(--court2);color:#fff;text-align:center}
-#video .lead{color:rgba(255,255,255,.8);margin-inline:auto}
-.vid{margin:20px auto 0;max-width:340px;border-radius:22px;overflow:hidden;border:3px solid var(--gold2);background:#000;aspect-ratio:9/16}
-.vid video{width:100%;height:100%;display:block;object-fit:cover}
-
-footer{background:var(--court2);color:rgba(255,255,255,.7);text-align:center;font-size:14px;padding:8px 16px calc(100px + var(--sb))}
+footer{background:var(--court2);color:rgba(255,255,255,.75);text-align:center;font-size:14px;padding:32px 16px calc(100px + var(--sb))}
 footer .mono{margin:0 auto 10px;width:44px;height:44px;font-size:19px}
 
 /* nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:light-dark(rgba(255,255,255,.96),rgba(6,31,21,.96));border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));backdrop-filter:blur(8px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:light-dark(rgba(255,255,255,.96),rgba(6,31,21,.96));border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--sb));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));backdrop-filter:blur(8px)}
 nav a{display:grid;justify-items:center;gap:2px;min-height:52px;padding:6px 2px;color:var(--soft);text-decoration:none;font-size:12.5px;font-weight:600;border-radius:12px}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
 :root[data-theme=dark] nav a.cur{color:var(--gold2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a.cur{color:var(--gold2)}}
-@media(min-width:900px){nav{left:50%;right:auto;transform:translateX(-50%);bottom:14px;border-radius:18px;border:1px solid var(--line);width:560px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.15)}}
+@media(min-width:900px){nav{left:50%;right:auto;transform:translateX(-50%);bottom:14px;border-radius:18px;border:1px solid var(--line);width:480px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.15)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
 </head>
@@ -144,7 +121,7 @@ nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
  <div class="wrap">
   <div class="top"><div class="mono">HN</div><p>Tapped from your paddle</p></div>
   <h1 class="hi">Hey <span>Dad</span></h1>
-  <p class="msg">This is your court. Keep score, brush up on the rules, run a drill, and see if you can ace the quiz. Merry Christmas.</p>
+  <p class="msg">Your paddle, your playbook. A new tip every day, drills to sharpen your game, and a few game situations to test your instincts.</p>
   <svg class="courtpic" viewBox="0 0 400 230" role="img" aria-label="Pickleball court with a paddle and ball">
    <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5c3b"/><stop offset="1" stop-color="#0a4a2f"/></linearGradient>
@@ -191,59 +168,22 @@ nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
    <circle cx="150" cy="160" r="17" fill="url(#ballg)"/>
    <g fill="#b98d18" opacity=".7"><circle cx="144" cy="153" r="2.2"/><circle cx="154" cy="152" r="2.2"/><circle cx="158" cy="162" r="2.2"/><circle cx="147" cy="164" r="2.2"/><circle cx="140" cy="161" r="2"/><circle cx="152" cy="170" r="2"/></g>
   </svg>
-  <div class="quick">
-   <a href="#score">Start a game <b>0-0-2</b></a>
-   <a href="#rules">Rules <b>›</b></a>
-   <a href="#drills">Drills <b>›</b></a>
-   <a href="#quiz">Quiz <b>›</b></a>
-   <a href="#video">Your video <b>›</b></a>
+  <div class="tod" id="tod">
+   <span class="k" id="todk">Tip of the day</span>
+   <h3 id="todt"></h3>
+   <p id="todd"></p>
+   <p class="try"><b>Try this:</b> <span id="todx"></span></p>
+   <div class="row"><button class="btn" id="todn">Another tip</button><button class="btn alt" id="tods">Save it</button></div>
   </div>
  </div>
 </header>
 
-<section id="score" class="band">
+<section id="tips" class="band">
  <div class="wrap">
-  <h2>Score keeper</h2>
-  <p class="lead">Tap who won each rally. It calls the score the way you'd say it out loud, handles the server switch and side-outs, and remembers your games.</p>
-  <div class="board">
-   <div class="call" id="call" aria-live="polite">0-0-2</div>
-   <div class="callnote" id="note">First serve of the game starts on server 2</div>
-   <div class="teams">
-    <div class="team" id="t0"><input id="n0" value="Dad's team" aria-label="Team 1 name"><div class="pts" id="p0">0</div><div class="srv" id="s0"></div></div>
-    <div class="team" id="t1"><input id="n1" value="Them" aria-label="Team 2 name"><div class="pts" id="p1">0</div><div class="srv" id="s1"></div></div>
-   </div>
-   <div class="acts">
-    <button class="btn win" id="bw">Serving side won</button>
-    <button class="btn lose" id="bl">Receivers won</button>
-   </div>
-   <div class="over" id="over"><h3 id="otxt">Game!</h3><p id="osub"></p><button class="btn" id="bnew2">Next game</button></div>
-   <div class="row">
-    <button class="chip" id="bu">Undo</button>
-    <button class="chip" id="bn">New game</button>
-    <button class="chip" id="bs">Swap first serve</button>
-   </div>
-   <div class="row" role="group" aria-label="Game options">
-    <button class="chip" data-mode="doubles" aria-pressed="true">Doubles</button>
-    <button class="chip" data-mode="singles" aria-pressed="false">Singles</button>
-    <button class="chip" data-to="11" aria-pressed="true">To 11</button>
-    <button class="chip" data-to="15" aria-pressed="false">To 15</button>
-    <button class="chip" data-to="21" aria-pressed="false">To 21</button>
-   </div>
-  </div>
-  <div class="hist">
-   <h3>Game log</h3>
-   <div class="rec"><span><b id="rw">0</b> wins</span><span><b id="rl">0</b> losses</span><span>for <span id="rn">Dad's team</span></span></div>
-   <ol id="log"></ol>
-   <p class="empty" id="logempty">Finished games show up here, saved on this phone.</p>
-  </div>
- </div>
-</section>
-
-<section id="rules" class="band">
- <div class="wrap">
-  <h2>Rules in a minute</h2>
-  <p class="lead">The handful that come up every game, per the USA Pickleball rulebook.</p>
-  <div class="rules" id="rulelist"></div>
+  <h2>Tips and tricks</h2>
+  <p class="lead">Small fixes that win more points. Tap the star to save the ones you're working on.</p>
+  <div class="chips" id="cats" role="group" aria-label="Filter tips"></div>
+  <div class="tips" id="tiplist"></div>
  </div>
 </section>
 
@@ -252,7 +192,7 @@ nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
   <h2>Drills</h2>
   <p class="lead">Pick one and the timer loads. Grab a partner, or a wall for the solo ones.</p>
   <div class="timer">
-   <div class="tname" id="tname">Cross-court dinks</div>
+   <div class="tname" id="tname"></div>
    <div class="clock" id="clock" aria-live="off">5:00</div>
    <div class="tbtns">
     <button class="btn" id="tm">−1 min</button>
@@ -266,24 +206,16 @@ nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
 
 <section id="quiz" class="band">
  <div class="wrap">
-  <h2>Pickleball quiz</h2>
-  <p class="lead">Ten questions. Let's see how well you know the game.</p>
+  <h2>What's the play?</h2>
+  <p class="lead">Ten real game situations. Pick the shot you'd hit and see how it stacks up.</p>
   <div class="qcard">
-   <div class="qtop"><span id="qn">Question 1 of 10</span><span id="qs">Score 0</span></div>
+   <div class="qtop"><span id="qn"></span><span id="qs"></span></div>
    <div class="bar"><i id="qbar" style="width:0"></i></div>
    <div class="qtext" id="qt"></div>
    <div class="opts" id="qo"></div>
    <p class="why" id="qw"></p>
-   <button class="btn qnext" id="qx" disabled>Next question</button>
+   <button class="btn qnext" id="qx" disabled>Next situation</button>
   </div>
- </div>
-</section>
-
-<section id="video" class="band">
- <div class="wrap">
-  <h2>Merry Christmas, Dad</h2>
-  <p class="lead">A little something from us. Tap to play.</p>
-  <div class="vid"><video src="merry_christmas_DAD.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
  </div>
 </section>
 
@@ -291,86 +223,62 @@ nav a.cur{color:var(--court);background:light-dark(#e7f2ea,#0f3a28)}
 
 <nav aria-label="Sections">
  <a href="#home" class="cur"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
- <a href="#score"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M16 10h2v4h-2"/></svg>Score</a>
- <a href="#rules"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>Rules</a>
+ <a href="#tips"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Tips</a>
  <a href="#drills"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Drills</a>
- <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.1"/></svg>Quiz</a>
+ <a href="#quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.1"/></svg>The play</a>
 </nav>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('hnpb.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hnpb.'+k,JSON.stringify(v))}catch(e){}}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- score keeper ---------- */
-const fresh=o=>({sc:[0,0],srv:o.first??0,n:o.mode==='singles'?1:2,mode:o.mode||'doubles',to:o.to||11,first:o.first??0,done:false});
-let g=store.get('game',null)||fresh({});
-let undo=[];
-const names=store.get('names',["Dad's team","Them"]);
-$('n0').value=names[0];$('n1').value=names[1];
-let log=store.get('log',[]);
-
-function save(){store.set('game',g)}
-function draw(){
- const s=g.srv,r=1-s,dbl=g.mode==='doubles';
- $('call').textContent=dbl?`${g.sc[s]}-${g.sc[r]}-${g.n}`:`${g.sc[s]}-${g.sc[r]}`;
- [0,1].forEach(i=>{$('p'+i).textContent=g.sc[i];$('t'+i).classList.toggle('on',i===s);$('s'+i).textContent=i===s?(dbl?`Serving · server ${g.n}`:'Serving'):''});
- const tot=g.sc[0]+g.sc[1];
- let note='';
- if(g.done)note='Game over';
- else if(dbl&&tot===0&&g.n===2&&s===g.first)note='First serve of the game starts on server 2';
- else{const side=g.sc[s]%2===0?'right':'left';note=`Serve from the ${side} side`}
- $('note').textContent=note;
- $('over').classList.toggle('show',g.done);
- if(g.done){const w=g.sc[0]>g.sc[1]?0:1;$('otxt').textContent=`${names[w]} wins!`;$('osub').textContent=`${Math.max(...g.sc)} to ${Math.min(...g.sc)}`}
- $('bw').disabled=$('bl').disabled=g.done;
- document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===g.mode));
- document.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.to===g.to));
-}
-function finish(){
- const[a,b]=g.sc,hi=Math.max(a,b);
- if(hi>=g.to&&Math.abs(a-b)>=2){g.done=true;
-  const d=new Date();log.unshift({a,b,n0:names[0],n1:names[1],d:`${d.getMonth()+1}/${d.getDate()}`});log=log.slice(0,30);store.set('log',log);drawLog()}
-}
-function push(){undo.push(JSON.stringify(g));if(undo.length>100)undo.shift()}
-$('bw').onclick=()=>{if(g.done)return;push();g.sc[g.srv]++;finish();save();draw()};
-$('bl').onclick=()=>{if(g.done)return;push();
- if(g.mode==='doubles'&&g.n===1)g.n=2;
- else{g.srv=1-g.srv;g.n=1}
- save();draw()};
-$('bu').onclick=()=>{if(!undo.length)return;const was=g.done;g=JSON.parse(undo.pop());if(was){log.shift();store.set('log',log);drawLog()}save();draw()};
-const newGame=()=>{push();g=fresh({mode:g.mode,to:g.to,first:g.first});save();draw()};
-$('bn').onclick=newGame;$('bnew2').onclick=newGame;
-$('bs').onclick=()=>{const f=1-g.first;push();g=fresh({mode:g.mode,to:g.to,first:f});save();draw()};
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{push();g=fresh({mode:b.dataset.mode,to:g.to,first:g.first});save();draw()});
-document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{push();g.to=+b.dataset.to;g.done=false;finish();save();draw()});
-[0,1].forEach(i=>$('n'+i).addEventListener('input',e=>{names[i]=e.target.value||(i?'Them':"Dad's team");store.set('names',names);$('rn').textContent=names[0];draw()}));
-function drawLog(){
- $('logempty').style.display=log.length?'none':'';
- let w=0,l=0;log.forEach(x=>x.a>x.b?w++:l++);
- $('rw').textContent=w;$('rl').textContent=l;$('rn').textContent=names[0];
- $('log').innerHTML=log.slice(0,8).map(x=>`<li><span>${esc(x.d)} · ${x.a>x.b?'Won':'Lost'} vs ${esc(x.n1)}</span><b>${x.a}-${x.b}</b></li>`).join('');
-}
-drawLog();draw();
-
-/* ---------- rules ---------- */
-const mini=(body)=>`<svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" fill="#0f5c3b"/><g stroke="#fff" stroke-width="1.6" fill="none"><rect x="10" y="10" width="180" height="70"/><line x1="100" y1="10" x2="100" y2="80" stroke="#f2c94c" stroke-width="2.4"/><line x1="72" y1="10" x2="72" y2="80"/><line x1="128" y1="10" x2="128" y2="80"/><line x1="10" y1="45" x2="72" y2="45"/><line x1="128" y1="45" x2="190" y2="45"/></g><rect x="72" y="10" width="56" height="70" fill="#fff" opacity=".08"/>${body}</svg>`;
-const rules=[
- {t:'The kitchen',k:'7 ft',d:'The zone on each side of the net. You can\'t volley while standing in it or touching its line, and momentum carrying you in after a volley counts too. Step in any time to hit a ball that has bounced.',
-  s:mini('<rect x="72" y="10" width="56" height="70" fill="#f2c94c" opacity=".35"/><rect x="70" y="38" width="60" height="15" rx="3" fill="#0a4a2f"/><text x="100" y="49.5" fill="#fff" font-size="11" font-family="Barlow Condensed,sans-serif" font-weight="700" text-anchor="middle">NO VOLLEY</text>')},
- {t:'Two-bounce rule',k:'',d:'The return of serve must bounce, and so must the third shot. After that, either side can volley or play it off the bounce.',
-  s:mini('<path d="M30 62 Q70 20 160 30" stroke="#f2c94c" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="160" cy="30" r="4" fill="#f2c94c"/><path d="M160 30 Q120 70 40 32" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="40" cy="32" r="4" fill="#fff"/><text x="152" y="22" fill="#fff" font-size="10" font-family="Inter">1</text><text x="36" y="24" fill="#fff" font-size="10" font-family="Inter">2</text>')},
- {t:'Serving',k:'',d:'Underhand, contact below the waist, served diagonally past the kitchen line. A drop serve is also legal. One attempt per serve, and a serve that clips the net and lands in is played.',
-  s:mini('<circle cx="160" cy="65" r="4" fill="#f2c94c"/><path d="M160 65 Q100 10 45 28" stroke="#f2c94c" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="10" y="10" width="62" height="35" fill="#f2c94c" opacity=".25"/>')},
- {t:'Scoring',k:'to 11',d:'Only the serving side scores. Games go to 11, win by 2. Call your score, their score, then server 1 or 2. Every game starts at <span style="white-space:nowrap">0-0-2</span>.',
-  s:`<svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" fill="#0f5c3b"/><text x="100" y="60" fill="#f2c94c" font-size="44" font-family="Barlow Condensed,sans-serif" font-weight="800" text-anchor="middle">4-2-1</text><text x="40" y="80" fill="#fff" font-size="10" font-family="Inter" text-anchor="middle">server</text><text x="100" y="80" fill="#fff" font-size="10" font-family="Inter" text-anchor="middle">receiver</text><text x="160" y="80" fill="#fff" font-size="10" font-family="Inter" text-anchor="middle">server #</text></svg>`},
- {t:'Lines',k:'',d:'A ball touching any line is in, with one exception: a serve landing on the kitchen line is a fault.',
-  s:mini('<circle cx="72" cy="30" r="5" fill="#c0392b"/><circle cx="190" cy="60" r="5" fill="#f2c94c"/><text x="172" y="58" fill="#fff" font-size="10" font-family="Inter" text-anchor="end">in</text><text x="40" y="30" fill="#fff" font-size="10" font-family="Inter" text-anchor="middle">serve</text><text x="40" y="42" fill="#fff" font-size="10" font-family="Inter" text-anchor="middle">fault</text>')},
- {t:'The court',k:'20 × 44 ft',d:'Same size as a doubles badminton court. The net is 36 inches at the posts and 34 in the middle.',
-  s:mini('<text x="100" y="88" fill="#fff" font-size="9" font-family="Inter" text-anchor="middle">44 ft</text><text x="6" y="48" fill="#fff" font-size="9" font-family="Inter" transform="rotate(-90 6 48)" text-anchor="middle">20 ft</text>')}
+/* ---------- tips ---------- */
+const T=[
+ {c:'Dinks',t:'Dink cross-court',d:'The net is two inches lower in the middle and the diagonal is the longest shot on the court, so cross-court dinks have more margin and give you more time.',x:'Play your next dink rally cross-court only until the other side pops one up.'},
+ {c:'Dinks',t:'Lift with your legs',d:'Most dinks into the net come from a flicky wrist. Bend your knees, keep the paddle face slightly open, and lift the ball with your whole body.',x:'Say "knees" to yourself before every dink for one game.'},
+ {c:'Dinks',t:'Make them hit up',d:'A dink that lands low and bounces near their feet can only be hit upward, which means it can\'t be attacked. Height over the net matters more than pace.',x:'Aim for a spot a step inside their kitchen, not the line.'},
+ {c:'Dinks',t:'Win the patience battle',d:'Most dink rallies are lost, not won. The player who waits for a ball that sits up above the net, instead of forcing one, usually takes the point.',x:'Count to five dinks before you even think about speeding one up.'},
+ {c:'Third shot',t:'Drop more than you drive',d:'When both opponents are at the kitchen, a soft drop into their kitchen lets your team walk up to the line. A drive straight at two set players usually comes back harder.',x:'If both of them are up, drop. If one is back, drive at that one.'},
+ {c:'Third shot',t:'Drive, then drop',d:'If the drop isn\'t working, drive the third shot low to force a weak block, then hit the drop on the fifth shot from closer in.',x:'Try the drive-then-drop pattern three times in your next game.'},
+ {c:'Third shot',t:'Follow a good drop in',d:'After a good drop, take a few steps forward and split step as they hit. After a bad drop, stay put and get ready to reset.',x:'Watch your drop land before deciding to move up.'},
+ {c:'Serve and return',t:'Serve deep, not hard',d:'A deep serve keeps the returner pinned at the baseline and makes their return shorter. Hard serves that go long just hand over the serve.',x:'Pick a target in the back third of the box and hit ten in a row there.'},
+ {c:'Serve and return',t:'Return deep, then run',d:'A deep, slow return gives you time to get all the way to the kitchen line before their third shot. That is the biggest advantage in the game.',x:'Hit your return high and deep, and be at the line before it bounces on their side.'},
+ {c:'Serve and return',t:'Return to the weaker side',d:'Most players have a weaker backhand. Returning to it makes their third shot harder, and harder third shots give you easy balls at the net.',x:'Watch which side your opponents avoid in warm-up and aim there.'},
+ {c:'At the net',t:'Paddle up, out front',d:'Hold the paddle at chest height in front of you between shots. Fast exchanges happen in under a second, and a dropped paddle is always late.',x:'After every shot, check that the paddle tip is up.'},
+ {c:'At the net',t:'Punch, don\'t swing',d:'Volleys need a short, firm push from the shoulder, not a backswing. Big swings at the net go long or into the tape.',x:'Keep your paddle where you can see it for the whole volley.'},
+ {c:'At the net',t:'Attack high, not low',d:'Only speed up a ball that you can hit from above the net. Attacking a ball below net height has to go upward, which hands your opponent an easy counter.',x:'If you have to bend to reach it, dink it.'},
+ {c:'At the net',t:'Aim at the hip',d:'A fast ball at an opponent\'s dominant-side hip or shoulder is the hardest to handle, because they have to choose forehand or backhand on the fly.',x:'On your next speed-up, aim at the right hip of a right-hander.'},
+ {c:'Moving',t:'Split step every time',d:'A little hop that lands just as your opponent makes contact lets you push off in either direction. Without it you\'re a step late.',x:'Do a split step every time they hit, even in warm-up.'},
+ {c:'Moving',t:'Reset from no-man\'s land',d:'Caught in the middle with a hard ball at your feet? Don\'t swing. Soften your grip and block it into their kitchen, then keep moving up.',x:'Loosen your grip to about a 3 out of 10 on fast balls at your feet.'},
+ {c:'Moving',t:'Move like you\'re on a rope',d:'Imagine a 10-foot rope tied to your partner. When they slide left, you slide left. Gaps open in the middle when partners don\'t move together.',x:'Watch your partner, not just the ball, for one game.'},
+ {c:'Doubles',t:'Middle solves the riddle',d:'A shot between two opponents causes confusion over who takes it, and it gives them the smallest angle to hit back at you.',x:'When in doubt, hit down the middle.'},
+ {c:'Doubles',t:'Forehand takes the middle',d:'When two right-handers stand side by side, the player on the left has the forehand in the middle and should usually take those balls. Agree on it before the game.',x:'Settle who has the middle with your partner before you start.'},
+ {c:'Doubles',t:'Lob only with a reason',d:'A lob works when opponents are crowding the net and leaning in. A short lob is a gift. Use it as a surprise, not a habit.',x:'Only lob when both opponents are tight to the kitchen line.'},
+ {c:'Your paddle',t:'Use the extra reach',d:'An elongated paddle gives you a little more reach and leverage. That helps on drives, serves and stretching for wide dinks.',x:'Let your serve swing be smooth and long and let the paddle do the work.'},
+ {c:'Your paddle',t:'Find the sweet spot',d:'On an elongated face the sweet spot sits a bit higher and narrower than on a wide-body paddle, so off-center hits lose more control. Watch the ball onto the middle of the face.',x:'In warm-up, bounce the ball on the paddle and feel where it sounds solid.'},
+ {c:'Your paddle',t:'Two-handed backhand room',d:'The longer handle leaves room for a second hand on backhand drives and rolls. It adds power and stability on that side.',x:'Try a two-handed backhand on your next five third-shot drives.'},
+ {c:'Mindset',t:'Play the next point',d:'A missed shot is gone. Take a breath, let it go, and focus on what you will do on the next point.',x:'Take one slow breath before every serve.'},
+ {c:'Mindset',t:'Fewer errors beats more winners',d:'At most levels, matches are decided by unforced errors more than great shots. Keeping the ball in play is a weapon.',x:'Play one game where your only goal is no unforced errors.'}
 ];
-$('rulelist').innerHTML=rules.map(r=>`<div class="rule">${r.s}<h3>${r.t}${r.k?` <span class="g">${r.k}</span>`:''}</h3><p>${r.d}</p></div>`).join('');
+const cats=['All','Saved',...new Set(T.map(t=>t.c))];
+let cat=store.get('cat','All'),saved=new Set(store.get('saved',[]));
+const star='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+function drawCats(){$('cats').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}${c==='Saved'?` (${saved.size})`:''}</button>`).join('')}
+function drawTips(){
+ const list=T.map((t,i)=>({...t,i})).filter(t=>cat==='All'||(cat==='Saved'?saved.has(t.i):t.c===cat));
+ $('tiplist').innerHTML=list.length?list.map(t=>`<div class="tip"><div class="hd"><div><span class="cat">${t.c}</span><h3>${t.t}</h3></div><button class="star" data-i="${t.i}" aria-pressed="${saved.has(t.i)}" aria-label="Save ${t.t}">${star}</button></div><p>${t.d}</p><p class="try">${t.x}</p></div>`).join(''):'<p class="empty">No saved tips yet. Tap a star on any tip to keep it here.</p>';
+}
+function toggle(i){saved.has(i)?saved.delete(i):saved.add(i);store.set('saved',[...saved]);drawCats();drawTips();drawTod()}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;store.set('cat',cat);drawCats();drawTips()});
+$('tiplist').addEventListener('click',e=>{const b=e.target.closest('.star');if(b)toggle(+b.dataset.i)});
+
+const now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+let ti=doy%T.length,daily=true;
+function drawTod(){const t=T[ti];$('todk').textContent=(daily?'Tip of the day':'Another one')+' · '+t.c;$('todt').textContent=t.t;$('todd').textContent=t.d;$('todx').textContent=t.x;$('tods').textContent=saved.has(ti)?'Saved':'Save it'}
+$('todn').onclick=()=>{let n;do n=Math.floor(Math.random()*T.length);while(n===ti);ti=n;daily=false;drawTod()};
+$('tods').onclick=()=>toggle(ti);
+drawCats();drawTips();drawTod();
 
 /* ---------- drills + timer ---------- */
 const drills=[
@@ -388,7 +296,7 @@ function drawT(){$('clock').textContent=fmt(left);$('tname').textContent=drills[
 function drawD(){$('drilllist').innerHTML=drills.map((x,i)=>`<button class="drill${i===sel?' sel':''}" data-i="${i}"><h3>${x.t}</h3><span class="min">${x.m} min</span><p>${x.d}</p></button>`).join('')}
 function stop(){clearInterval(tick);tick=null}
 function ding(){try{beep=beep||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=beep.createOscillator(),v=beep.createGain();o.frequency.value=880;o.connect(v);v.connect(beep.destination);v.gain.setValueAtTime(.25,beep.currentTime+t);v.gain.exponentialRampToValueAtTime(.001,beep.currentTime+t+.2);o.start(beep.currentTime+t);o.stop(beep.currentTime+t+.2)});navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-$('drilllist').addEventListener('click',e=>{const b=e.target.closest('.drill');if(!b)return;sel=+b.dataset.i;stop();left=drills[sel].m*60;drawD();drawT();$('drills').querySelector('.timer').scrollIntoView({block:'center'})});
+$('drilllist').addEventListener('click',e=>{const b=e.target.closest('.drill');if(!b)return;sel=+b.dataset.i;stop();left=drills[sel].m*60;drawD();drawT();document.querySelector('.timer').scrollIntoView({block:'center'})});
 $('tg').onclick=()=>{
  try{beep=beep||new (window.AudioContext||window.webkitAudioContext)();beep.resume()}catch(e){}
  if(tick){stop();drawT();return}
@@ -398,46 +306,47 @@ $('tm').onclick=()=>{left=Math.max(60,left-60);drawT()};
 $('tp').onclick=()=>{left=Math.min(3600,left+60);drawT()};
 drawD();drawT();
 
-/* ---------- quiz ---------- */
+/* ---------- what's the play ---------- */
 const Q=[
- {q:'How far does the kitchen reach back from the net?',o:['5 feet','7 feet','10 feet'],a:1,w:'The non-volley zone is 7 feet deep on each side.'},
- {q:'What\'s the score call at the very start of a doubles game?',o:['0-0-1','0-0-2','0-0-0'],a:1,w:'0-0-2, so the first serving team only gets one server before the side-out.'},
- {q:'Can the receiving team score a point?',o:['Yes, any rally','Only on a side-out','No, only the serving team scores'],a:2,w:'In standard side-out scoring, only the serving side can win points.'},
- {q:'Your serve lands right on the kitchen line. Now what?',o:['It\'s in','It\'s a fault','Replay it'],a:1,w:'The kitchen line counts as part of the kitchen on a serve, so it\'s a fault.'},
- {q:'How tall is the net in the middle?',o:['34 inches','36 inches','32 inches'],a:0,w:'34 inches at center, 36 inches at the sidelines.'},
- {q:'Where was pickleball invented, back in 1965?',o:['Bainbridge Island, Washington','Naples, Florida','San Diego, California'],a:0,w:'Three dads on Bainbridge Island, near Seattle, made it up to entertain their kids.'},
- {q:'Can you step into the kitchen to hit a ball that already bounced?',o:['Never','Yes, any time','Only on the serve'],a:1,w:'The kitchen only restricts volleys. After a bounce, go get it.'},
- {q:'What\'s an "Erne"?',o:['A spin serve','Jumping around the kitchen to volley near the post','A lob over both players'],a:1,w:'You leap past the corner of the kitchen and volley from outside the court, never touching the zone.'},
- {q:'After the serve and return, which shot must also bounce?',o:['The third shot','The fourth shot','None'],a:0,w:'Two-bounce rule: the return and the third shot both have to bounce first.'},
- {q:'In 2022 pickleball became the official state sport of which state?',o:['Florida','Arizona','Washington'],a:2,w:'Fittingly, its birthplace: Washington State.'}
+ {q:'You\'re at the baseline hitting the third shot. Both opponents are already at the kitchen line.',o:['Drive it hard at the net player','Drop it softly into their kitchen','Lob over both of them'],a:1,w:'With both of them set at the net, a drop lets your team come forward. A drive at two ready players usually comes back faster.'},
+ {q:'In a dink rally, your opponent\'s dink floats up well above the net.',o:['Dink it back softly','Attack it down at their feet or hip','Lob it'],a:1,w:'A ball above the net is the one you\'ve been waiting for. Hit down on it at their feet or paddle-side hip.'},
+ {q:'You\'re caught halfway up the court and a hard ball is coming at your feet.',o:['Swing hard to counter','Block it softly into their kitchen','Let it go and hope it\'s out'],a:1,w:'That\'s a reset. A soft block into the kitchen takes their pace away and buys you time to move up.'},
+ {q:'You just hit a deep return of serve. What now?',o:['Stay at the baseline','Move up to the kitchen line','Step back to cover the lob'],a:1,w:'The returning team gets to the net first. A deep return gives you the time to get there.'},
+ {q:'You and your partner are both right-handed. A ball comes right down the middle.',o:['The player on the left takes it','The player on the right takes it','Whoever yells first'],a:0,w:'The player on the left has the forehand in the middle, so they usually take it. Agree on it before the game.'},
+ {q:'The ball is below net height and you\'re at the kitchen line.',o:['Speed it up','Dink it','Hit it as hard as you can'],a:1,w:'A ball below the net has to be hit upward. Speeding it up gives them an easy ball to put away. Dink and wait.'},
+ {q:'Their third shot drop lands short and sits up at your kitchen line.',o:['Put it away at the feet or the middle','Dink it back','Lob it'],a:0,w:'A high, short ball is a gift. Hit down on it at their feet or between them.'},
+ {q:'Your partner is pulled wide outside the sideline to chase a ball.',o:['Stay where you are','Shift toward the middle to cover','Run to the baseline'],a:1,w:'Slide toward the middle so the gap between you stays small. The rope rule.'},
+ {q:'Both opponents are crowding the kitchen line, leaning way in.',o:['Hit a well-disguised lob','Dink harder','Drive it at the net'],a:0,w:'When they\'re leaning in, a disguised lob over the backhand side can work. Just make sure it\'s deep.'},
+ {q:'You\'re serving. Which matters most?',o:['Power','Depth and consistency','Spin every time'],a:1,w:'A deep serve that goes in keeps them back. Missing a serve hands the point away for free.'}
 ];
 let qi=0,qs=0,answered=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function drawQ(){
  if(qi>=Q.length){
-  const best=Math.max(qs,store.get('best',0));store.set('best',best);
-  const msg=qs===10?'Perfect game. Hall of famer.':qs>=8?'Strong at the kitchen line.':qs>=5?'Solid. A few more drills.':'Time to read the rules card.';
+  const best=Math.max(qs,store.get('best2',0));store.set('best2',best);
+  const msg=qs===10?'Perfect read on every point.':qs>=8?'You see the court like a pro.':qs>=5?'Good instincts. Check the tips for the rest.':'Read through the tips and try again.';
   $('qn').textContent='Done';$('qs').textContent=`Best ${best}/10`;$('qbar').style.width='100%';
   $('qt').textContent=`${qs} out of 10. ${msg}`;$('qo').innerHTML='';$('qw').textContent='';
   $('qx').textContent='Play again';$('qx').disabled=false;return}
  const x=Q[qi];answered=false;
- $('qn').textContent=`Question ${qi+1} of ${Q.length}`;$('qs').textContent=`Score ${qs}`;
+ $('qn').textContent=`Situation ${qi+1} of ${Q.length}`;$('qs').textContent=`Score ${qs}`;
  $('qbar').style.width=`${qi/Q.length*100}%`;
  $('qt').textContent=x.q;$('qw').textContent='';
  $('qo').innerHTML=x.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');
- $('qx').textContent=qi===Q.length-1?'See my score':'Next question';$('qx').disabled=true;
+ $('qx').textContent=qi===Q.length-1?'See my score':'Next situation';$('qx').disabled=true;
 }
 $('qo').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||answered)return;answered=true;
  const x=Q[qi],i=+b.dataset.i;
  [...$('qo').children].forEach((c,j)=>{if(j===x.a)c.classList.add('right');else if(j===i)c.classList.add('wrong')});
  if(i===x.a)qs++;$('qs').textContent=`Score ${qs}`;
- $('qw').textContent=(i===x.a?'Nice. ':'Not quite. ')+x.w;$('qx').disabled=false});
+ $('qw').textContent=(i===x.a?'Good call. ':'Not quite. ')+x.w;$('qx').disabled=false});
 $('qx').onclick=()=>{if(qi>=Q.length){qi=0;qs=0}else qi++;drawQ()};
 drawQ();
 
 /* ---------- nav highlight ---------- */
 const links=[...document.querySelectorAll('nav a')];
-const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='video'?'quiz':en.target.id;links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
-['home','score','rules','drills','quiz','video'].forEach(id=>spy.observe($(id)));
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+['home','tips','drills','quiz'].forEach(id=>spy.observe($(id)));
 }
 </script>
 </body>
