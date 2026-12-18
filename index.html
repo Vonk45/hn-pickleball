@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HN pickleball court</title>
-<meta name="claude:search" content="A phone-first personal pickleball playbook with a gold HN monogram: a home screen of icon buttons, a tip of the day, a library of tips and tricks to sharpen dinks, drops, volleys and doubles strategy, practice drills with a timer, and a what's-the-play quiz of game situations. Styled like a green court with white lines and gold accents. A pickleball coaching companion and gift page.">
+<meta name="claude:search" content="A phone-first personal pickleball playbook with a gold HN monogram: a home screen of icon buttons, a tip of the day, a library of tips and tricks to sharpen dinks, drops, volleys and doubles strategy, practice drills with a timer, and a what's-the-play quiz of game situations. Styled in light blue, black and white. A pickleball coaching companion and gift page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#061f15);
---ink:light-dark(#0b2a1d,#eef5ef);
---soft:light-dark(#4b6458,#a9c2b4);
---court:#0f5c3b;--court2:#0a4a2f;
---gold:#d6a62a;--gold2:#f2c94c;
---card:light-dark(#f2f7f3,#0c2e20);
---line:light-dark(#d6e4da,#1d4a35);
+--bg:light-dark(#ffffff,#071520);
+--ink:light-dark(#0b1a24,#eef6fa);
+--soft:light-dark(#4d6170,#a3b8c6);
+--court:#0f1f2b;--court2:#08131c;
+--gold:#0d8fc4;--gold2:#3cc4f0;
+--card:light-dark(#f1f8fb,#0e2230);
+--line:light-dark(#d3e6ef,#1e3a4c);
 --sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ body{min-height:100vh;background:var(--court)}
 .tile{display:grid;gap:10px;align-content:start;padding:18px 16px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;min-height:132px}
 .tile:active{background:rgba(255,255,255,.16)}
 .tile i{width:48px;height:48px;border-radius:14px;background:var(--gold2);display:grid;place-items:center}
-.tile svg,.back svg{width:26px;height:26px;fill:none;stroke:#1b2a12;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile svg,.back svg{width:26px;height:26px;fill:none;stroke:#04202e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tile b{font:700 24px/1.05 "Barlow Condensed",sans-serif}
 .tile small{font-size:14px;opacity:.75;margin-top:-6px}
 .vbar{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -57,14 +57,14 @@ body{min-height:100vh;background:var(--court)}
 .vbar .mono{width:44px;height:44px;font-size:19px;margin-left:auto}
 
 /* tip of the day */
-.tod{background:var(--gold2);color:#1b2a12;border-radius:20px;padding:16px 18px;display:grid;gap:6px}
+.tod{background:var(--gold2);color:#04202e;border-radius:20px;padding:16px 18px;display:grid;gap:6px}
 .tod .k{font-weight:700;font-size:14px;opacity:.75}
 .tod h3{font-size:26px}
 .tod .try{font-size:15px;background:rgba(255,255,255,.45);border-radius:12px;padding:10px 12px}
 .tod .try b{font-weight:700}
 .tod .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .tod .btn{background:var(--court2);color:#fff}
-.tod .btn.alt{background:transparent;color:#1b2a12;border:1.5px solid rgba(27,42,18,.4)}
+.tod .btn.alt{background:transparent;color:#04202e;border:1.5px solid rgba(4,32,46,.4)}
 
 /* tips */
 #tips,#quiz{background:var(--bg);min-height:100vh}
@@ -97,10 +97,10 @@ body{min-height:100vh;background:var(--court)}
 .tname{font-weight:600;opacity:.9}
 .tbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tbtns .btn{background:rgba(255,255,255,.12);color:#fff;padding:10px 6px}
-.tbtns .btn.go{background:var(--gold2);color:#1b2a12}
+.tbtns .btn.go{background:var(--gold2);color:#04202e}
 .drills{display:grid;gap:10px;margin-top:16px}
 .drill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;width:100%}
-.drill.sel{border-color:var(--gold2);background:rgba(242,201,76,.12)}
+.drill.sel{border-color:var(--gold2);background:rgba(60,196,240,.14)}
 .drill h3{font-size:22px}
 .drill p{grid-column:1/-1;font-size:15px;opacity:.85}
 .drill .min{font:700 20px "Barlow Condensed",sans-serif;color:var(--gold2)}
